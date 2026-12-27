@@ -63,21 +63,21 @@
                         <label for="cleaning_cost_per_l">Cleaning Cost (£/L):</label>
                         <input type="number" id="cleaning_cost_per_l" step="0.01" placeholder="2" required>
                         <label for="cleaning_models_per_l">Models Cleaned per L:</label>
-                        <input type="number" id="cleaning_models_per_l" step="1" placeholder="35" required>
+                        <input type="number" id="cleaning_models_per_l" min="1" step="1" placeholder="35" required>
                     </div>
                     <div class="form-section">
                         <h3>Batch Info</h3>
                         <label for="batch_size">Batch Size (models):</label>
-                        <input type="number" id="batch_size" step="1" placeholder="1" required>
+                        <input type="number" id="batch_size" min="1" step="1" placeholder="1" required>
                         <label for="failure_rate">Failure Rate (%):</label>
-                        <input type="number" id="failure_rate" step="0.1" placeholder="0" required>
+                        <input type="number" id="failure_rate" min="0" max="99.9" step="0.1" placeholder="0" required>
                         <label for="occupancy_charge_per_hour">Printer Occupancy Charge (£/hr):</label>
                         <input type="number" id="occupancy_charge_per_hour" step="0.01" placeholder="2" required>
                     </div>
                     <div class="form-section">
-                        <h3>Profit Margin</h3>
-                        <label for="profit_margin">Desired Profit Margin (%):</label>
-                        <input type="number" id="profit_margin" step="0.1" placeholder="50" required>
+                        <h3>Profit Markup</h3>
+                        <label for="profit_margin">Profit Markup (%):</label>
+                        <input type="number" id="profit_margin" step="0.1" min="0" placeholder="Server default">
                     </div>
                 </div>
                 <button type="submit" class="btn-calculate">Calculate</button>
@@ -141,10 +141,10 @@
         <div class="result-card">
             <h3>Post Profit</h3>
             <div class="result-card-entry">
-                <label title="Post Profit Total Batch Cost = Pre Profit Total Batch Cost × (1 + Profit Margin)">
+                <label title="Post Profit Total Batch Cost = Pre Profit Total Batch Cost × (1 + Profit Markup)">
                     Total Batch Cost:
                 </label>
-                <span id="result-post-profit-batch" title="Post Profit Total Batch Cost = Pre Profit Total Batch Cost × (1 + Profit Margin)">
+                <span id="result-post-profit-batch" title="Post Profit Total Batch Cost = Pre Profit Total Batch Cost × (1 + Profit Markup)">
                     £0.00
                 </span>
             </div>

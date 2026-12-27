@@ -64,10 +64,14 @@ This service exposes simple web pages to calculate material and job costs for re
 - Reproducible local development with uv
 - Ready to run via a prebuilt container image
 
+## Cost per model
+
+The detailed calculators divide the entire batch cost, including setup, electricity and printer time, by the expected number of usable prints. A £90 batch of 10 with a 10% failure rate costs £10 per usable print. The profit percentage is applied as a markup on that cost. At 20%, the selling price is £12.
+
 ## Prerequisites
 
 - [Docker](https://www.docker.com/) / [Kubernetes](https://kubernetes.io/)
-- Alternatively [uv](https://docs.astral.sh/uv/) and Python 3.13 for local development
+- Alternatively [uv](https://docs.astral.sh/uv/) and Python 3.15 for local development
 
 ## Quick start
 

@@ -7,7 +7,7 @@
     "ghcr.io/devcontainers/features/common-utils:2": {},
     "ghcr.io/devcontainers/features/github-cli:1": {},
     "ghcr.io/devcontainers/features/python:1": {
-      "version": "3.14"
+      "version": "3.15"
     },
     "ghcr.io/devcontainers/features/docker-outside-of-docker:1": {}
   },
@@ -44,6 +44,6 @@
   ],
   "remoteUser": "vscode",
   "forwardPorts": [6969],
-  "postCreateCommand": "uv sync",
+  "postCreateCommand": "uv sync --locked --all-extras",
   "postStartCommand": "printf \"\\nRun: uv run gunicorn -w 4 -b 0.0.0.0:6969 app:app\\n\""
 }
