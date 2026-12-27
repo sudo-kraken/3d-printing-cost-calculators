@@ -1,4 +1,4 @@
-FROM ghcr.io/astral-sh/uv:0.9-python3.13-bookworm-slim@sha256:531f855bda2c73cd6ef67d56b733b357cea384185b3022bd09f05e002cd144ca
+FROM ghcr.io/astral-sh/uv:python3.15-trixie-slim@sha256:864fec3566dc96fed76c6cc5aeb3b7d4f508f857b9ab976f418afcc502baafcf
 
 ENV PYTHONDONTWRITEBYTECODE=1
 ENV PYTHONUNBUFFERED=1
@@ -26,4 +26,4 @@ EXPOSE 6969
 HEALTHCHECK --interval=30s --timeout=5s --start-period=5s --retries=3 \
   CMD curl -fsS "http://127.0.0.1:${PORT}/health" || exit 1
   
-CMD ["sh", "-c", "uv run gunicorn -w ${WEB_CONCURRENCY:-2} -b 0.0.0.0:${PORT:-6969} app:app"]
+CMD ["sh", "-c", "exec /app/.venv/bin/gunicorn -w ${WEB_CONCURRENCY:-2} -b 0.0.0.0:${PORT:-6969} app:app"]
